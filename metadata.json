@@ -1,0 +1,6 @@
+{
+  "name": "KasirKu Retail",
+  "description": "Aplikasi kasir sederhana untuk toko retail dengan manajemen stok, kalkulator pembayaran, riwayat transaksi, dan cetak struk.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

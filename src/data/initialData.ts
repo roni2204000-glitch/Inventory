@@ -1,0 +1,273 @@
+import { Product, ProductCategory, StoreSettings, Transaction } from '../types/pos';
+
+export const PRODUCT_CATEGORIES: ProductCategory[] = [
+  'Sembako & Makanan',
+  'Minuman',
+  'Kebersihan',
+  'Alat Tulis',
+  'Elektronik & Rumah',
+];
+
+export const PRODUCT_UNITS = ['pcs', 'pack', 'botol', 'kotak', 'sak', 'liter', 'kg'];
+
+export const DEFAULT_STORE_SETTINGS: StoreSettings = {
+  storeName: 'Toko Retail Sejahtera',
+  address: 'Jl. Merdeka No. 45, Jakarta Pusat',
+  phone: '0812-3456-7890',
+  taxEnabled: false,
+  taxRate: 11,
+  receiptFooter: 'Terima kasih telah berbelanja! Barang yang sudah dibeli tidak dapat ditukar kecuali cacat produksi.',
+};
+
+export const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: 'prod-1',
+    sku: 'RTL-101',
+    name: 'Beras Premium Pandan Wangi 5kg',
+    category: 'Sembako & Makanan',
+    price: 74500,
+    stock: 18,
+    minStock: 5,
+    unit: 'sak',
+  },
+  {
+    id: 'prod-2',
+    sku: 'RTL-102',
+    name: 'Minyak Goreng Sawit 2L',
+    category: 'Sembako & Makanan',
+    price: 36000,
+    stock: 24,
+    minStock: 6,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-3',
+    sku: 'RTL-103',
+    name: 'Gula Pasir Kristal Putih 1kg',
+    category: 'Sembako & Makanan',
+    price: 17500,
+    stock: 30,
+    minStock: 8,
+    unit: 'pack',
+  },
+  {
+    id: 'prod-4',
+    sku: 'RTL-104',
+    name: 'Mie Instan Goreng Original',
+    category: 'Sembako & Makanan',
+    price: 3500,
+    stock: 64,
+    minStock: 15,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-5',
+    sku: 'RTL-105',
+    name: 'Biskuit Crackers Kaleng 300g',
+    category: 'Sembako & Makanan',
+    price: 28500,
+    stock: 4,
+    minStock: 5,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-6',
+    sku: 'RTL-201',
+    name: 'Air Mineral Botol 600ml',
+    category: 'Minuman',
+    price: 4000,
+    stock: 48,
+    minStock: 12,
+    unit: 'botol',
+  },
+  {
+    id: 'prod-7',
+    sku: 'RTL-202',
+    name: 'Teh Melati Siap Minum 350ml',
+    category: 'Minuman',
+    price: 5500,
+    stock: 32,
+    minStock: 10,
+    unit: 'botol',
+  },
+  {
+    id: 'prod-8',
+    sku: 'RTL-203',
+    name: 'Kopi Susu Kaleng 220ml',
+    category: 'Minuman',
+    price: 9500,
+    stock: 19,
+    minStock: 8,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-9',
+    sku: 'RTL-204',
+    name: 'Susu UHT Full Cream 1L',
+    category: 'Minuman',
+    price: 21000,
+    stock: 14,
+    minStock: 5,
+    unit: 'kotak',
+  },
+  {
+    id: 'prod-10',
+    sku: 'RTL-301',
+    name: 'Sabun Cuci Piring Jeruk Nipis 750ml',
+    category: 'Kebersihan',
+    price: 16500,
+    stock: 22,
+    minStock: 6,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-11',
+    sku: 'RTL-302',
+    name: 'Deterjen Cair Konsentrat 800ml',
+    category: 'Kebersihan',
+    price: 24000,
+    stock: 3,
+    minStock: 5,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-12',
+    sku: 'RTL-303',
+    name: 'Tisu Wajah 250 Sheets 2-Ply',
+    category: 'Kebersihan',
+    price: 13500,
+    stock: 27,
+    minStock: 8,
+    unit: 'pack',
+  },
+  {
+    id: 'prod-13',
+    sku: 'RTL-401',
+    name: 'Pulpen Gel Hitam 0.5mm',
+    category: 'Alat Tulis',
+    price: 4500,
+    stock: 40,
+    minStock: 10,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-14',
+    sku: 'RTL-402',
+    name: 'Buku Tulis Bergaris 58 Lembar',
+    category: 'Alat Tulis',
+    price: 6000,
+    stock: 35,
+    minStock: 10,
+    unit: 'pcs',
+  },
+  {
+    id: 'prod-15',
+    sku: 'RTL-501',
+    name: 'Baterai Alkaline AA (Isi 2)',
+    category: 'Elektronik & Rumah',
+    price: 18500,
+    stock: 16,
+    minStock: 5,
+    unit: 'pack',
+  },
+  {
+    id: 'prod-16',
+    sku: 'RTL-502',
+    name: 'Lampu LED Putih 9 Watt',
+    category: 'Elektronik & Rumah',
+    price: 29000,
+    stock: 12,
+    minStock: 4,
+    unit: 'pcs',
+  },
+];
+
+export function createInitialTransactions(): Transaction[] {
+  const now = Date.now();
+  const tx1Date = new Date(now - 95 * 60 * 1000);
+  const tx2Date = new Date(now - 35 * 60 * 1000);
+
+  const formatYMD = (d: Date) => {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}${mm}${dd}`;
+  };
+
+  return [
+    {
+      id: `INV-${formatYMD(tx1Date)}-001`,
+      createdAt: tx1Date.toISOString(),
+      items: [
+        {
+          productId: 'prod-1',
+          sku: 'RTL-101',
+          name: 'Beras Premium Pandan Wangi 5kg',
+          price: 74500,
+          qty: 1,
+          unit: 'sak',
+        },
+        {
+          productId: 'prod-2',
+          sku: 'RTL-102',
+          name: 'Minyak Goreng Sawit 2L',
+          price: 36000,
+          qty: 1,
+          unit: 'pcs',
+        },
+        {
+          productId: 'prod-6',
+          sku: 'RTL-201',
+          name: 'Air Mineral Botol 600ml',
+          price: 4000,
+          qty: 2,
+          unit: 'botol',
+        },
+      ],
+      subtotal: 118500,
+      discountType: 'nominal',
+      discountValue: 0,
+      discountAmount: 0,
+      taxEnabled: false,
+      taxRate: 11,
+      taxAmount: 0,
+      total: 118500,
+      paymentMethod: 'Tunai',
+      amountPaid: 120000,
+      changeAmount: 1500,
+    },
+    {
+      id: `INV-${formatYMD(tx2Date)}-002`,
+      createdAt: tx2Date.toISOString(),
+      items: [
+        {
+          productId: 'prod-9',
+          sku: 'RTL-204',
+          name: 'Susu UHT Full Cream 1L',
+          price: 21000,
+          qty: 2,
+          unit: 'kotak',
+        },
+        {
+          productId: 'prod-12',
+          sku: 'RTL-303',
+          name: 'Tisu Wajah 250 Sheets 2-Ply',
+          price: 13500,
+          qty: 1,
+          unit: 'pack',
+        },
+      ],
+      subtotal: 55500,
+      discountType: 'nominal',
+      discountValue: 0,
+      discountAmount: 0,
+      taxEnabled: false,
+      taxRate: 11,
+      taxAmount: 0,
+      total: 55500,
+      paymentMethod: 'QRIS',
+      amountPaid: 55500,
+      changeAmount: 0,
+    },
+  ];
+}
