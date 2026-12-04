@@ -4,6 +4,8 @@ import { AddItemView } from './components/AddItemView';
 import { CashierView } from './components/CashierView';
 import { HistoryView } from './components/HistoryView';
 import { InventoryView } from './components/InventoryView';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { ReceiptModal } from './components/ReceiptModal';
 import { RoleSwitchModal } from './components/RoleSwitchModal';
 import { SettingsModal } from './components/SettingsModal';
@@ -22,7 +24,11 @@ export default function App() {
     transactions,
     settings,
     cart,
+    backendConfig,
+    syncQueue,
+    isSyncing,
     setSettings,
+    setBackendConfig,
     addToCart,
     updateCartQty,
     removeFromCart,
@@ -35,6 +41,10 @@ export default function App() {
     resetCatalogToDefault,
     clearTransactions,
     resetAllDemoData,
+    testBackendConnection,
+    pullFromSpreadsheet,
+    pushToSpreadsheet,
+    flushSyncQueue,
   } = usePosStore();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('cashier');
@@ -120,7 +130,10 @@ export default function App() {
           </nav>
 
           {/* Zone 3: 1 Primary action */}
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden md:block">
+              <PWAInstallButton compact />
+            </div>
             <button
               type="button"
               onClick={() => setRoleModalOpen(true)}
@@ -138,6 +151,8 @@ export default function App() {
             </button>
           </div>
         </header>
+
+        <OfflineIndicator pendingCount={syncQueue.length} />
 
         {/* Main Workspace */}
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-36 md:pb-8">
@@ -286,7 +301,15 @@ export default function App() {
         key={settingsOpen ? 'open' : 'closed'}
         isOpen={settingsOpen}
         settings={settings}
+        backendConfig={backendConfig}
+        syncQueue={syncQueue}
+        isSyncing={isSyncing}
         onSave={setSettings}
+        onSaveBackendConfig={setBackendConfig}
+        onTestConnection={testBackendConnection}
+        onPullFromSpreadsheet={pullFromSpreadsheet}
+        onPushToSpreadsheet={pushToSpreadsheet}
+        onFlushQueue={flushSyncQueue}
         onClearTransactions={clearTransactions}
         onResetAllDemoData={resetAllDemoData}
         onClose={() => setSettingsOpen(false)}
