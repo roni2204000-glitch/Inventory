@@ -56,4 +56,12 @@ export interface StoreSettings {
   receiptFooter: string;
 }
 
-export type ActiveTab = 'cashier' | 'inventory' | 'history';
+export type ActiveTab = 'cashier' | 'inventory' | 'history' | 'addItem';
+
+export type OperatorRole = 'owner' | 'manager';
+
+export interface OperatorSession {
+  role: OperatorRole;
+  name: string;
+}
+

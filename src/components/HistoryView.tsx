@@ -195,7 +195,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
               type="date"
               value={customDate}
               onChange={(e) => setCustomDate(e.target.value)}
-              className="px-3 py-1.5 text-sm font-mono bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="px-3 py-1.5 text-sm font-mono bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             />
           )}
 
@@ -209,7 +209,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari no. invoice atau barang..."
-              className="w-full pl-10 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="w-full pl-10 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             />
             {searchQuery && (
               <button
@@ -298,7 +298,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onViewReceipt(tx)}
-                          className="px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors inline-flex items-center gap-1.5"
+                          className="px-3 py-1.5 text-xs font-medium text-[#048A51] bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors inline-flex items-center gap-1.5"
                         >
                           <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Lihat Struk</span>

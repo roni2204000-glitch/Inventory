@@ -69,7 +69,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               value={form.storeName}
               onChange={(e) => setForm({ ...form, storeName: e.target.value })}
               placeholder="Toko Retail Sejahtera"
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             />
           </div>
 
@@ -83,7 +83,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="0812-3456-7890"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
               />
             </div>
 
@@ -99,7 +99,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onChange={(e) =>
                   setForm({ ...form, taxRate: Number(e.target.value) || 0 })
                 }
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
               />
             </div>
           </div>
@@ -113,7 +113,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
               placeholder="Jl. Merdeka No. 45, Jakarta"
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             />
           </div>
 
@@ -130,7 +130,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               type="checkbox"
               checked={form.taxEnabled}
               onChange={(e) => setForm({ ...form, taxEnabled: e.target.checked })}
-              className="w-4 h-4 accent-blue-700 rounded cursor-pointer"
+              className="w-4 h-4 accent-[#048A51] rounded cursor-pointer"
               aria-label="Aktifkan PPN secara otomatis"
             />
           </div>
@@ -144,7 +144,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               value={form.receiptFooter}
               onChange={(e) => setForm({ ...form, receiptFooter: e.target.value })}
               placeholder="Terima kasih telah berbelanja!"
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             />
           </div>
 
@@ -229,7 +229,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-display font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+              className="px-4 py-2 text-xs font-display font-semibold text-white bg-[#048A51] hover:bg-[#037343] rounded-xl transition-colors"
             >
               Simpan Pengaturan
             </button>

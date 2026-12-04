@@ -231,7 +231,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari SKU atau nama produk..."
-              className="w-full pl-10 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="w-full pl-10 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             />
             {searchQuery && (
               <button
@@ -248,7 +248,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as 'Semua' | ProductCategory)}
-            className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+            className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
             aria-label="Filter kategori produk"
           >
             <option value="Semua">Semua Kategori</option>
@@ -297,7 +297,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           <button
             type="button"
             onClick={openAddModal}
-            className="px-4 py-2 text-xs font-display font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-display font-semibold text-white bg-[#048A51] hover:bg-[#037343] rounded-xl transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Tambah Produk</span>
@@ -417,7 +417,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                             <button
                               type="button"
                               onClick={() => openEditModal(product)}
-                              className="p-1.5 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded-md transition-colors"
+                              className="p-1.5 text-slate-500 hover:text-[#048A51] hover:bg-emerald-50 rounded-md transition-colors"
                               aria-label={`Edit ${product.name}`}
                               title="Edit produk"
                             >
@@ -479,7 +479,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     value={form.sku}
                     onChange={(e) => setForm({ ...form, sku: e.target.value })}
                     placeholder="RTL-101"
-                    className="w-full px-3 py-2 text-sm font-mono uppercase bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono uppercase bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                   />
                 </div>
 
@@ -492,7 +492,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value as ProductCategory })
                     }
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                   >
                     {PRODUCT_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -512,7 +512,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Contoh: Minyak Goreng Sawit 2L"
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                 />
               </div>
 
@@ -527,7 +527,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: e.target.value })}
                     placeholder="15000"
-                    className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                   />
                 </div>
 
@@ -540,7 +540,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     min={0}
                     value={form.stock}
                     onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                    className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                   />
                 </div>
 
@@ -551,7 +551,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   <select
                     value={form.unit}
                     onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                   >
                     {PRODUCT_UNITS.map((unit) => (
                       <option key={unit} value={unit}>
@@ -571,7 +571,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   min={0}
                   value={form.minStock}
                   onChange={(e) => setForm({ ...form, minStock: e.target.value })}
-                  className="w-32 px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  className="w-32 px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#048A51]/20 focus:border-[#048A51]"
                 />
               </div>
 
@@ -585,7 +585,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-display font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+                  className="px-4 py-2 text-xs font-display font-semibold text-white bg-[#048A51] hover:bg-[#037343] rounded-xl transition-colors"
                 >
                   {editingProduct ? 'Simpan Perubahan' : 'Simpan Produk'}
                 </button>

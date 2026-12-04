@@ -167,7 +167,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           <button
             type="button"
             onClick={handlePrint}
-            className="px-4 py-2 text-xs font-display font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2 text-xs font-display font-semibold text-white bg-[#048A51] hover:bg-[#037343] rounded-xl transition-colors inline-flex items-center gap-1.5"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             <span>Cetak Struk</span>
